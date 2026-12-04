@@ -55,14 +55,11 @@ export interface RunSummary { run_id: string; started_at: string; duration_ms: n
 
 export const person = warehouse.person[0];
 
-const waNumber = String(person.whatsapp).replace(/\D/g, '');
-/** WhatsApp chat link with an optional prefilled message, and the number written for people. */
+const waHandle = String(person.whatsapp).replace(/^@/, '').trim();
+/** WhatsApp chat link using username handle. */
 export const whatsapp = {
-  display: waNumber.startsWith('20') && waNumber.length === 12
-    ? `+20 ${waNumber.slice(2, 5)} ${waNumber.slice(5, 8)} ${waNumber.slice(8)}`
-    : `+${waNumber}`,
-  url: (text = `Hi ${person.name.split(' ')[0]}, I found your portfolio and would like to talk about a Data Engineering role.`) =>
-    `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`,
+  display: `@${waHandle}`,
+  url: () => `https://wa.me/${waHandle}`,
 };
 export const experience = warehouse.experience as Experience[];
 export const projects = warehouse.projects as unknown as Project[];

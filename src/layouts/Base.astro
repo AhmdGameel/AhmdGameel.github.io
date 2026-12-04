@@ -22,7 +22,6 @@ const ld = {
   email: `mailto:${person.email}`,
   url: `${site}/`,
   image: `${site}/ahmed.jpg`,
-  telephone: person.whatsapp,
   sameAs: [person.github, person.linkedin, person.youtube, person.x],
   address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
   ...(current && { worksFor: { '@type': 'Organization', name: current.company } }),

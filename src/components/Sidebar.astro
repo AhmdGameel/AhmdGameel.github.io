@@ -1,15 +1,15 @@
 ---
 import Icon from './Icon.astro';
-import { person, experience, education, certifications, fmtMonth, whatsapp } from '../lib/data';
+import { person, education, whatsapp } from '../lib/data';
 
-const current = experience.find((e) => e.is_current);
 const edu = education[0];
-const cert = certifications[0];
 const nav = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'certificates', label: 'Certificates' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 const socials = [
@@ -29,7 +29,6 @@ const socials = [
       <h1>{person.name}</h1>
       <p class="role">{person.title}</p>
       <p class="pitch">{person.intro}</p>
-      <p class="status"><span class="dot"></span>{person.status}</p>
       <div class="cta" id="cta">
         <a class="btn" href={`mailto:${person.email}`}><Icon name="mail" size={16} /> Email me</a>
         <a class="btn ghost wa" href={whatsapp.url()} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> WhatsApp</a>
@@ -45,13 +44,8 @@ const socials = [
     </div>
 
     <dl class="facts">
-      {current && (
-        <div><dt>Now</dt><dd>{current.role} at {current.company}<span>Since {fmtMonth(current.start_month)}, {current.mode.toLowerCase()}</span></dd></div>
-      )}
       <div><dt>Based in</dt><dd>{person.location}<span>Local time <time data-clock>--:--</time></span></dd></div>
-      <div><dt>Work mode</dt><dd>{person.availability}<span>{person.availability_note}</span></dd></div>
       <div><dt>Degree</dt><dd>B.Sc. Artificial Intelligence<span>{edu.school}, {edu.end}</span></dd></div>
-      <div><dt>Certified</dt><dd>{cert.issuer} {cert.name}<span>{fmtMonth(String(cert.date).slice(0, 7))}</span></dd></div>
     </dl>
 
     <nav class="nav no-print" aria-label="Sections">

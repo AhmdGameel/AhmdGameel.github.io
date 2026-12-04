@@ -9,7 +9,6 @@ const rest = projects.filter((p) => !p.featured);
 <section id="projects" class="section" aria-labelledby="proj-h">
   <div class="section-head">
     <h2 id="proj-h">Projects</h2>
-    <p>Three systems I built end to end: streaming, batch and a warehouse. Each case study explains the design and shows where every number comes from.</p>
   </div>
 
   <div class="cards">
@@ -36,17 +35,21 @@ const rest = projects.filter((p) => !p.featured);
     ))}
   </div>
 
-  <h3 class="label sub">Also on GitHub</h3>
-  <ul class="more">
-    {rest.map((p) => (
-      <li>
-        <a href={p.repo_url} target="_blank" rel="noopener">
-          <span class="m-name">{p.name}<Icon name="arrow" size={13} /></span>
-          <span class="m-sum">{p.summary}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {rest.length > 0 && (
+    <>
+      <h3 class="label sub">Also on GitHub</h3>
+      <ul class="more">
+        {rest.map((p) => (
+          <li>
+            <a href={p.repo_url} target="_blank" rel="noopener">
+              <span class="m-name">{p.name}<Icon name="arrow" size={13} /></span>
+              <span class="m-sum">{p.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 </section>
 
 <style>

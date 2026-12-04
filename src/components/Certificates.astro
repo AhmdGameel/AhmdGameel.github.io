@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { certifications, fmtMonth } from '../lib/data';
+---
+
+<section id="certificates" class="section" aria-labelledby="certs-h">
+  <div class="section-head">
+    <h2 id="certs-h">Certificates</h2>
+  </div>
+
+  <ul class="certs">
+    {certifications.map((c) => (
+      <li class="cert reveal">
+        <span class="when mono">{fmtMonth(String(c.date).slice(0, 7))}</span>
+        <div class="body">
+          <span class="cname">
+            {c.url ? (
+              <a href={c.url} target="_blank" rel="noopener">
+                {c.name}
+                <Icon name="external" size={13} />
+              </a>
+            ) : (
+              c.name
+            )}
+          </span>
+          <span class="issuer">{c.issuer}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cert {
+    display: grid; gap: 2px 24px;
+    padding: 12px 20px; margin: 0 -20px;
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+  }
+  .cert:hover { background: var(--card); }
+  @media (min-width: 640px) { .cert { grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; } }
+  .when { font-size: 12px; color: var(--ink-3); }
+  .body { display: grid; gap: 2px; }
+  .cname { font-weight: 600; font-size: 15.5px; }
+  .cname a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .cname a:hover { color: var(--accent); }
+  .cname a :global(svg) { color: var(--ink-3); flex: none; }
+  .issuer { font-size: 13.5px; color: var(--ink-3); }
+</style>

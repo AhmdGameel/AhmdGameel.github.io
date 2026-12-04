@@ -1,7 +1,7 @@
 {
- "run_id": "e9dd37df",
- "started_at": "2026-12-04T06:04:12+00:00",
- "duration_ms": 32536,
+ "run_id": "59a99b5a",
+ "started_at": "2026-12-04T11:45:30+00:00",
+ "duration_ms": 241,
  "github_fetched_at": "2026-12-04T06:04:42+00:00",
  "rows": {
   "person": 1,
@@ -17,7 +17,7 @@
   "towers": 10192,
   "dbt_operator_performance": 4,
   "dbt_regional_risk_index": 358,
-  "runs": 1,
+  "runs": 2,
   "quality_checks": 18
  },
  "rows_total": 10666,
@@ -164,6 +164,17 @@
    "run_id": "e9dd37df",
    "started_at": "2026-12-04T06:04:12+00:00",
    "duration_ms": 32536,
+   "rows_total": 10666,
+   "checks_passed": 17,
+   "checks_total": 17,
+   "warnings": 0,
+   "trigger": "local",
+   "commit": "local"
+  },
+  {
+   "run_id": "59a99b5a",
+   "started_at": "2026-12-04T11:45:30+00:00",
+   "duration_ms": 241,
    "rows_total": 10666,
    "checks_passed": 17,
    "checks_total": 17,

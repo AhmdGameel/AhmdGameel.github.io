@@ -11,17 +11,13 @@
    "linkedin": "https://www.linkedin.com/in/AhmdGameel",
    "youtube": "https://www.youtube.com/@AhmdGameel",
    "x": "https://x.com/AhmdGameel",
-   "whatsapp": "+201063647503",
+   "whatsapp": "ahmedgameel",
    "photo": "/ahmed.jpg",
    "cv": "/Ahmed_Gameel.pdf",
-   "status": "Open to Data Engineering roles",
-   "availability": "Remote, hybrid or on site",
-   "availability_note": "Teams in Egypt or abroad",
-   "intro": "Data Engineer building production PySpark, AWS Glue and Delta Lake pipelines. Graduated in Artificial Intelligence from Kafr El-Sheikh University in 2026 (GPA 3.44).\n",
+   "intro": "Data Engineer working with Python, SQL, PySpark, AWS Glue and Delta Lake.\n",
    "about": [
-    "I worked as a Data Engineer at DigitalH, building and hardening production PySpark and AWS Glue pipelines over Delta Lake, Amazon S3 and PostGIS-indexed PostgreSQL RDS. My work focused on Spark memory stability, multi-source geospatial entity resolution and rerun idempotency across Medallion layers.\n",
-    "Outside work I build end-to-end systems from scratch: a real-time telecom lakehouse with Kafka, PyFlink, Iceberg, DuckDB and dbt, and a Dockerized Airflow and PySpark log analytics pipeline. Each repo documents its architecture, trade-offs and how to run it locally.\n",
-    "I care about reliable, testable pipelines that fail loudly when data breaks and that the next engineer can run and reason about on day one.\n"
+    "Worked as a Data Engineer at DigitalH, building production PySpark and AWS Glue pipelines over Delta Lake, Amazon S3 and PostgreSQL (PostGIS). Focused on Spark memory stability, geospatial entity resolution and rerun idempotency.\n",
+    "Built end-to-end streaming and batch pipelines with Kafka, PyFlink, Iceberg, Airflow, DuckDB and dbt, along with the data layer and Azure deployment for NassaQ.\n"
    ],
    "community": "Microsoft Student Ambassador (Microsoft Fabric Rotation)"
   }
