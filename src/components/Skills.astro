@@ -25,6 +25,11 @@ const edu = education[0];
       <h3 class="label">Education</h3>
       <p class="big">{edu.degree}</p>
       <p class="muted">{edu.school}, {edu.start} to {edu.end}, GPA {edu.gpa}</p>
+      {edu.graduation_project && (
+        <p class="small muted">
+          <strong>Graduation Project: <a href={edu.graduation_project.url} target="_blank" rel="noopener">{edu.graduation_project.name}</a>.</strong> {edu.graduation_project.summary}
+        </p>
+      )}
       <p class="faint small">Coursework: {edu.coursework.join(', ')}.</p>
     </div>
     <div>

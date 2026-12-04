@@ -23,20 +23,24 @@ const when = (e: (typeof experience)[number]) => `${fmtMonth(e.start_month)} to 
     ))}
   </ol>
 
-  <h3 class="label sub">Training programs</h3>
-  <ol class="rows">
-    {training.map((e) => (
-      <li class="row reveal">
-        <p class="when mono">{when(e)}</p>
-        <div class="body">
-          <h3>{e.role} <span class="at">at</span> {e.company}</h3>
-          <p class="meta">{e.mode}, {duration(e.start_month, e.end_month)}. {e.context}</p>
-          <ul class="hl">{e.highlights.map((h) => <li>{h}</li>)}</ul>
-          <div class="stack">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>
-        </div>
-      </li>
-    ))}
-  </ol>
+  {training.length > 0 && (
+    <>
+      <h3 class="label sub">Training programs</h3>
+      <ol class="rows">
+        {training.map((e) => (
+          <li class="row reveal">
+            <p class="when mono">{when(e)}</p>
+            <div class="body">
+              <h3>{e.role} <span class="at">at</span> {e.company}</h3>
+              <p class="meta">{e.mode}, {duration(e.start_month, e.end_month)}. {e.context}</p>
+              <ul class="hl">{e.highlights.map((h) => <li>{h}</li>)}</ul>
+              <div class="stack">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
 </section>
 
 <style>
