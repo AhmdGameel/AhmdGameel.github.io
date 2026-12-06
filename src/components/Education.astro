@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { education } from '../lib/data';
+import { education, person } from '../lib/data';
 
 const edu = education[0];
 ---
@@ -27,6 +27,9 @@ const edu = education[0];
           {' '}{edu.graduation_project.summary}
         </p>
       )}
+      {person.community && (
+        <p class="vol"><strong>Volunteering:</strong> {person.community}, Jan 2025 to Dec 2026</p>
+      )}
     </div>
   </div>
 </section>
@@ -41,7 +44,7 @@ const edu = education[0];
   .when { font-size: 12px; color: var(--ink-3); }
   h3 { font-size: 16.5px; font-weight: 650; }
   .meta { margin-top: 2px; font-size: 14px; color: var(--ink-3); }
-  .gp { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+  .gp, .vol { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
   .gp a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: none; margin-left: 4px; }
   .gp a:hover { text-decoration: underline; }
 </style>

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { person, experience, education, skills } from '../lib/data';
-import CommandPalette from '../components/CommandPalette.astro';
 
 interface Props { title?: string; description?: string; path?: string; noindex?: boolean; map?: boolean }
 const site = 'https://ahmdgameel.github.io';
@@ -69,15 +68,12 @@ const ld = {
   </head>
   <body>
     <slot />
-    <CommandPalette />
     <script>
-      // Reveal blocks as they enter the viewport.
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
         { rootMargin: '0px 0px -6% 0px' },
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-      // Theme toggle, wherever it appears.
       document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
         b.addEventListener('click', () => {
           const root = document.documentElement;
@@ -86,14 +82,7 @@ const ld = {
           try { localStorage.setItem('theme', root.dataset.theme); } catch {}
         }),
       );
-      // Printing should never meet a half revealed page.
       addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')));
-
-      console.log(
-        '%cHello, engineer.%c\nThis site is built by a small data pipeline. See /platform/ for its checks, runs and a SQL console.\nPress Ctrl K for the command palette.',
-        'font: 700 14px monospace; color: #1f4fd1',
-        'font: 12px monospace',
-      );
     </script>
   </body>
 </html>

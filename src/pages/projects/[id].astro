@@ -29,28 +29,20 @@ const code: Record<string, { file: string; lang: string; body: string }> = {
     ELSE 'DEGRADED'
 END AS alert_type
 
--- regional roll up
-TUMBLE(event_time, INTERVAL '10' MINUTE)
-GROUP BY area, operator
+-- regional outage window
+TUMBLE(TABLE valid_events, DESCRIPTOR(event_time), INTERVAL '5' MINUTE)
+GROUP BY area, operator, window_start, window_end
 HAVING COUNT(DISTINCT tower_id) >= 3   -- REGIONAL_OUTAGE`,
   },
   'airflow-pyspark-etl': {
-    file: 'README.md',
+    file: 'dags/web_logs_etl_pipeline.py',
     lang: 'Pipeline',
     body: `Raw Logs (3.5 GB)
-  -> split by date          5 daily files
-  -> parse with PySpark     235 MB Parquet, 93% smaller
-  -> enrich with hostname   258,445 row lookup
-  -> quality and cleaning   10,241,992 rows kept
-  -> analytics              JSON reports per day`,
-  },
-  'unified-sales-warehouse': {
-    file: 'scripts/gold/ddl_gold.sql',
-    lang: 'T-SQL',
-    body: `CREATE VIEW gold.dim_customers AS ...
-CREATE VIEW gold.dim_products  AS ...
-CREATE VIEW gold.fact_sales    AS ...
--- Gold is views over Silver: a model change needs no reload`,
+  -> validate_landing_zone
+  -> parse_raw_logs         Bronze Parquet (235 MB, 93% smaller)
+  -> enrich_with_hostname   258k broadcast join + bot flag
+  -> data_quality_cleaning  IPv4, HTTP 200-599, dedup
+  -> generate_analytics     Gold daily JSON reports`,
   },
 };
 const snippet = code[p.id];

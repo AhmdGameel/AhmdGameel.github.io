@@ -1,8 +1,4 @@
 # Source of truth for the portfolio. Edit this file, the pipeline does the rest.
-#
-# Every metric shown on a project carries its lineage: where the number comes from
-# (a file in the project repo, the README, or a calculation) and how it was measured.
-# The quality gate fails the build if a featured metric has no source.
 
 person:
   name: Ahmed Gameel
@@ -22,12 +18,8 @@ person:
     Data Engineer working with Python, SQL, PySpark, AWS Glue and Delta Lake.
   about:
     - >
-      Worked as a Data Engineer at DigitalH, building production PySpark and AWS Glue pipelines
-      over Delta Lake, Amazon S3 and PostgreSQL (PostGIS). Focused on Spark memory stability,
-      geospatial entity resolution and rerun idempotency.
-    - >
-      Built end-to-end streaming and batch pipelines with Kafka, PyFlink, Iceberg, Airflow,
-      DuckDB and dbt, along with the data layer and Azure deployment for NassaQ.
+      Data Engineer based in Cairo. I build batch and streaming pipelines with Python, SQL,
+      PySpark, AWS Glue and Delta Lake, focusing on performance, data quality and clean architecture.
   community: Microsoft Student Ambassador (Microsoft Fabric Rotation)
 
 experience:
@@ -40,10 +32,9 @@ experience:
     end: 2026-10
     stack: [PySpark, AWS Glue, Delta Lake, Amazon S3, PostgreSQL, PostGIS, Python, Pytest]
     highlights:
-      - Eliminated JVM OOM crashes (exit code 137) on AWS Glue during multi-million-row Delta Lake CDF mutations by replacing .collect() and Python UDFs with Spark broadcast joins and .localCheckpoint() on 4 G.1X workers.
-      - Improved multi-source geospatial entity resolution in PySpark with H3 spatial blocking and normalized matching, raising cross-source matches by 163% and publishable coverage by 67%.
-      - Built 4 AWS Glue pipelines serving millions of geospatial records to PostGIS RDS tables and fixed source overlap bugs inflating aggregate counts by 15%.
-      - Enforced rerun idempotency with S3 ETag locking, Dynamic Partition Overwrites, and composite RDS upserts (70+ pytest checks), cutting duplicated YAML config by 58% across 12+ Glue jobs.
+      - Built 4 AWS Glue pipelines serving PostGIS RDS tables, enforced rerun idempotency (70+ tests), and cut duplicated YAML config by 58% across 12+ jobs.
+      - Improved PySpark geospatial entity resolution, raising cross-source matches by 163% and publishable coverage by 67%.
+      - Resolved AWS Glue JVM OOM crashes on Delta Lake CDF jobs using Spark broadcast joins and .localCheckpoint().
 
 education:
   - school: Kafr El-Sheikh University
@@ -54,8 +45,8 @@ education:
     graduation_project:
       name: NassaQ
       url: https://github.com/NassaQ
-      summary: AI-powered Arabic/English document digitization, classification and RAG search platform. Designed the polyglot data layer (11-table Azure SQL Server schema with RBAC and composite indexes, Cosmos DB for OCR layouts, Blob Storage, Pinecone) and handled Azure cloud deployment with Service Bus.
-    coursework: [Data Structures, Algorithms, Distributed Systems, Databases, Big Data Analysis, Cloud, Machine Learning, Operating Systems, Networks]
+      summary: AI-powered Arabic/English document digitization, classification and RAG search platform. Designed the data layer (11-table Azure SQL Server schema, Cosmos DB, Blob Storage, Pinecone) and handled Azure deployment with Service Bus.
+    coursework: [Data Structures, Algorithms, Distributed Systems, Databases, Big Data Analysis, Cloud]
 
 projects:
   - id: tower-health-stream
@@ -63,62 +54,56 @@ projects:
     kind: Streaming
     featured: true
     repo: tower-health-stream
-    summary: A real-time telecom lakehouse monitoring 10,192 Egyptian cell towers with Kafka, PyFlink, Iceberg, DuckDB, dbt and Grafana.
+    summary: Real-time telecom lakehouse monitoring 10k+ Egyptian cell towers with Kafka, PyFlink, Iceberg, DuckDB, dbt and Grafana.
     problem: >
-      Telecom teams often learn about a degraded tower only after customers complain. I built a
-      dual-path streaming and lakehouse pipeline to flag single-tower anomalies and regional outages
-      in real time, while separating hardware faults from severe weather.
+      Flag degraded cell towers and regional outages in real time while separating hardware faults from severe weather.
     built: >
-      Apache Kafka (KRaft) carries keyed tower telemetry. Two PyFlink StatementSet jobs with
-      EXACTLY_ONCE checkpointing validate events (routing bad records to a dead letter queue) and
-      detect tower alerts plus tumbling-window regional outages. A Python service enriches alerts
-      with live Open-Meteo weather via an 11 km spatial TTL cache, validated history lands in
-      partitioned Apache Iceberg tables, and a scheduled DuckDB + dbt runner builds 3 health marts
-      with 18 data tests and atomic PostgreSQL swaps for Grafana.
+      Kafka (KRaft) ingests tower telemetry into two PyFlink StatementSet jobs with EXACTLY_ONCE
+      checkpointing for data quality (with DLQ routing) and windowed outage detection. Alerts are
+      enriched with Open-Meteo weather using an 11 km TTL cache, archived to partitioned Apache Iceberg
+      tables, and modeled with DuckDB and dbt (18 data tests) into PostgreSQL for Grafana.
     result: >
-      Monitors 10,192 real Egyptian cell towers end to end with >90% fewer external weather API
-      calls via spatial caching, batched 5,000-row Iceberg commits and 18 automated dbt data tests.
+      Monitors 10,192 Egyptian cell towers, cuts external weather API calls by 90%+, and validates
+      3 health marts with 18 automated dbt tests.
     metrics:
       - label: towers
         value: "10,192"
         kind: code
         source: simulator/data_cleaner.py
-        how: OpenCelliD export for Egypt (MCC 602), kept the four national operators and dropped rows with missing coordinates or zero range.
+        how: OpenCelliD dataset for Egypt (MCC 602) across all four national operators.
       - label: weather API reduction
         value: "90%+"
         kind: code
         source: services/weather_enrichment.py
-        how: Rounded (lat, lon) coordinates to an ~11 km spatial grid with a 15 minute TTL cache before calling Open-Meteo.
+        how: 11 km spatial grid with a 15 minute TTL cache before calling Open-Meteo.
       - label: dbt data tests
         value: "18"
         kind: code
         source: dbt_project/models/marts/schema.yml
-        how: Automated not_null, unique and accepted_values assertions executed on every Iceberg to DuckDB to PostgreSQL refresh.
-      - label: Iceberg flush batch
+        how: Automated not_null, unique and accepted_values tests run on every refresh.
+      - label: Iceberg batch
         value: "5,000 rows"
         kind: code
         source: services/iceberg_sink.py
-        how: Batched writes (5,000 rows or 30 seconds) partitioned by (event_date, operator) to avoid small files in Iceberg.
+        how: Batched commits partitioned by (event_date, operator) to prevent small files.
     decisions:
-      - title: Single-read StatementSet with EXACTLY_ONCE checkpointing
-        body: Each Flink job reads its Kafka source once and fans out to two sinks with 30 second checkpoints, avoiding duplicate reads and preserving window state across restarts.
-      - title: A dead letter queue, not a silent drop
-        body: Null or out-of-range telemetry routes to dead_letter_queue so corrupted records stay auditable without poisoning downstream alerts.
-      - title: Spatial TTL cache for weather enrichment
-        body: Rounding tower coordinates to an ~11 km grid with a 15 minute TTL cuts Open-Meteo API calls by over 90% and avoids rate limits and consumer lag.
-      - title: No Airflow for a single batch task
-        body: The batch layer is one Iceberg to DuckDB to dbt to PostgreSQL script, so running a full Airflow stack would add unnecessary operational overhead.
-    media: { src: /media/tower-architecture.mp4, poster: /media/tower-architecture.jpg, caption: Architecture animation from the project README }
+      - title: StatementSet with EXACTLY_ONCE checkpointing
+        body: Reads each Kafka source once and fans out to two sinks while preserving window state across restarts.
+      - title: Dead letter queue
+        body: Invalid or null telemetry routes to dead_letter_queue instead of being silently dropped.
+      - title: Spatial TTL cache
+        body: Rounding coordinates to an 11 km grid with a 15 minute TTL avoids API rate limits and consumer lag.
+    media: { src: /media/tower-architecture.mp4, poster: /media/tower-architecture.jpg, caption: Pipeline architecture }
     stack: [Kafka, Flink, Iceberg, dbt, DuckDB, PostgreSQL, Grafana, Docker, Python]
     topology:
       - { id: sim, label: Tower Simulator, sub: OpenCelliD, x: 0, y: 1 }
-      - { id: kafka, label: Kafka, sub: KRaft topics, x: 1, y: 1 }
+      - { id: kafka, label: Kafka, sub: KRaft, x: 1, y: 1 }
       - { id: dq, label: PyFlink, sub: quality + DLQ, x: 2, y: 0 }
       - { id: anom, label: PyFlink, sub: anomalies, x: 2, y: 2 }
       - { id: ice, label: Iceberg + dbt, sub: DuckDB marts, x: 3, y: 0 }
       - { id: wx, label: Weather API, sub: TTL cache, x: 3, y: 2 }
-      - { id: pg, label: PostgreSQL, sub: atomic swap, x: 4, y: 1 }
-      - { id: graf, label: Grafana, sub: 10 panels, x: 5, y: 1 }
+      - { id: pg, label: PostgreSQL, sub: serving, x: 4, y: 1 }
+      - { id: graf, label: Grafana, sub: dashboard, x: 5, y: 1 }
     edges: [[sim, kafka], [kafka, dq], [kafka, anom], [dq, ice], [anom, wx], [wx, pg], [ice, pg], [pg, graf]]
 
   - id: airflow-pyspark-etl
@@ -126,51 +111,47 @@ projects:
     kind: Batch
     featured: true
     repo: airflow-pyspark-etl-pipeline
-    summary: A Dockerized 5-stage Medallion ETL pipeline in Airflow and PySpark turning 3.5 GB of web server logs into partitioned Parquet and daily reports.
+    summary: Dockerized 5-stage Medallion ETL pipeline in Airflow and PySpark processing 10.3M web server logs (3.5 GB) into 235 MB of partitioned Parquet.
     problem: >
-      Raw Apache access logs are slow to scan and expensive to store as plain text. Answering
-      operational questions (top IPs, error rates, bot traffic, hourly peaks) requires typed,
-      validated, partitioned storage first.
+      Turn 3.5 GB of raw Apache access logs into clean, partitioned Parquet and automated daily analytics reports.
     built: >
-      A single unified Apache Airflow DAG orchestrates 5 modular PySpark stages decoupled from
-      DAG definitions: landing zone validation, regex parsing into Bronze Parquet, broadcast-join
-      hostname enrichment and bot tagging in Silver, strict IPv4 and numeric HTTP 200-599 cleaning
-      with deduplication, and Gold daily JSON analytics plus data quality pass-rate reports.
+      A unified Airflow DAG runs 5 modular PySpark stages: landing validation, regex parsing to
+      Bronze Parquet, broadcast-join hostname enrichment and bot detection in Silver, IPv4 and HTTP
+      200-599 cleaning with deduplication, and Gold daily JSON analytics and quality reports.
     result: >
-      Processed 10.36 million web server logs end to end, compressing 3.5 GB of raw text into
-      235 MB of Snappy-compressed, Hive-partitioned Parquet (93% storage reduction).
+      Processed 10.36M log records and reduced storage by 93% (3.5 GB raw text to 235 MB Snappy Parquet).
     metrics:
       - label: records
         value: "10.36M"
         kind: readme
         source: README.md
-        how: 10,364,866 Apache Combined Log Format rows parsed from the 3.5 GB raw access log dataset.
-      - label: raw to Parquet
-        value: "3.5 GB to 235 MB"
+        how: Apache Combined Log Format rows parsed from the 3.5 GB raw log dataset.
+      - label: storage reduction
+        value: "93%"
         kind: readme
         source: README.md
-        how: Snappy-compressed Parquet partitioned by log_date reduces raw text footprint by ~93%.
+        how: 3.5 GB raw text compressed to 235 MB of Snappy Hive-partitioned Parquet.
       - label: DAG stages
         value: "5 stages"
         kind: code
         source: dags/web_logs_etl_pipeline.py
-        how: Unified Medallion DAG (validate, parse, enrich, clean, analytics) with retries and modular Spark jobs.
+        how: Unified Medallion DAG (validate, parse, enrich, clean, analytics).
       - label: lookup rows
         value: "258,445"
         kind: code
         source: lookup/client_hostname.csv
-        how: Deduplicated IP-to-hostname lookup broadcast-joined via F.broadcast to eliminate shuffle overhead.
+        how: Deduplicated IP-to-hostname lookup broadcast-joined with F.broadcast.
     decisions:
-      - title: Broadcast join over shuffle join
-        body: Broadcasting the deduplicated 258k IP lookup table avoids an expensive shuffle across 10M+ log rows.
-      - title: Single-pass metrics with cache()
-        body: Caching DataFrames before counting and writing prevents Spark from executing regex parsing and joins twice.
-      - title: Dynamic partition overwrite for idempotency
-        body: Writing Hive-partitioned Parquet with partitionOverwriteMode=dynamic makes daily re-runs safe and deterministic.
+      - title: Broadcast join
+        body: Broadcasting the 258k IP lookup table eliminates shuffle overhead across 10M+ rows.
+      - title: Single-pass caching
+        body: Caching DataFrames before counting and writing avoids running regex parsing twice.
+      - title: Dynamic partition overwrite
+        body: Hive-partitioned Parquet with dynamic overwrite keeps daily re-runs idempotent.
     stack: [Airflow, PySpark, Parquet, PostgreSQL, Docker, Python]
     topology:
       - { id: raw, label: Raw Logs, sub: 3.5 GB, x: 0, y: 1 }
-      - { id: val, label: Validate, sub: landing zone, x: 1, y: 1 }
+      - { id: val, label: Validate, sub: landing, x: 1, y: 1 }
       - { id: parse, label: Parse, sub: Bronze Parquet, x: 2, y: 1 }
       - { id: enrich, label: Enrich, sub: broadcast join, x: 3, y: 1 }
       - { id: dq, label: Clean, sub: Silver DQ, x: 4, y: 1 }
@@ -179,11 +160,10 @@ projects:
 
 skills:
   - { group: Languages, items: [Python, SQL, Bash] }
-  - { group: Data Engineering and Big Data, items: [Apache Spark, PySpark, Delta Lake, Apache Kafka, Apache Flink, Apache Iceberg, Apache Airflow, dbt, Hadoop, Hive, SSIS, Data Modeling] }
-  - { group: Cloud and Databases, items: [AWS Glue, Amazon S3, PostgreSQL, PostGIS, Azure, Databricks, Snowflake, Microsoft Fabric, DuckDB, Parquet] }
-  - { group: BI and Tools, items: [Power BI, DAX, Grafana, Docker, Git, Pytest, Linux] }
+  - { group: Data Engineering, items: [Apache Spark, PySpark, Delta Lake, Apache Kafka, Apache Flink, Apache Iceberg, Apache Airflow, dbt, Hadoop, Hive, SSIS, Data Modeling] }
+  - { group: Cloud & Databases, items: [AWS Glue, Amazon S3, PostgreSQL, PostGIS, Azure, Databricks, Snowflake, Microsoft Fabric, DuckDB, Parquet] }
+  - { group: BI & Tools, items: [Power BI, DAX, Grafana, Docker, Git, Pytest, Linux] }
 
-# Names used in stacks that mean the same skill.
 skill_aliases:
   Kafka: Apache Kafka
   Flink: Apache Flink
@@ -192,17 +172,16 @@ skill_aliases:
   Spark: Apache Spark
   T-SQL: SQL
 
-# Evidence that is not visible in a stack, such as certifications, graduation project and repos.
 skill_evidence:
   - { skill: Snowflake, id: cert-snowpro, label: SnowPro Associate certification }
   - { skill: Microsoft Fabric, id: cert-fabric, label: Microsoft Fabric Data Engineer Associate }
   - { skill: Microsoft Fabric, id: repo-fabric-workshops, label: Fabric workshop repos }
   - { skill: Apache Airflow, id: cert-airflow-dag, label: Astronomer Airflow 3 DAG Authoring }
   - { skill: Apache Airflow, id: cert-airflow-fund, label: Astronomer Airflow 3 Fundamentals }
-  - { skill: Azure, id: grad-nassaq, label: NassaQ graduation project (Azure SQL, Cosmos DB, Blob, Service Bus) }
-  - { skill: SQL, id: grad-nassaq-sql, label: NassaQ 11-table Azure SQL Server schema }
-  - { skill: Data Modeling, id: repo-sales-dw, label: Unified Sales Warehouse (Medallion Star Schema) }
-  - { skill: SSIS, id: repo-sales-dw-ssis, label: Unified Sales Warehouse ETL }
+  - { skill: Azure, id: grad-nassaq, label: NassaQ graduation project }
+  - { skill: SQL, id: grad-nassaq-sql, label: NassaQ Azure SQL Server schema }
+  - { skill: Data Modeling, id: repo-sales-dw, label: Unified Sales Warehouse }
+  - { skill: SSIS, id: repo-sales-dw-ssis, label: Unified Sales Warehouse }
   - { skill: Hadoop, id: repo-realestate, label: Real Estate ETL Pipeline }
   - { skill: Hive, id: repo-realestate-hive, label: Real Estate ETL Pipeline }
   - { skill: Power BI, id: repo-uk-train-rides, label: UK Train Rides dashboard }

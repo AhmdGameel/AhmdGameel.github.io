@@ -13,7 +13,7 @@ import { person, whatsapp } from '../lib/data';
     <a class="address" href={`mailto:${person.email}`}>{person.email}</a>
     <div class="row">
       <button class="btn ghost small" type="button" data-copy={person.email}><Icon name="copy" size={14} /> <span>Copy email</span></button>
-      <a class="btn ghost small wa" href={whatsapp.url()} target="_blank" rel="noopener"><Icon name="whatsapp" size={14} /> WhatsApp {whatsapp.display}</a>
+      <a class="btn ghost small" href={whatsapp.url()} target="_blank" rel="noopener"><Icon name="whatsapp" size={14} /> WhatsApp ({whatsapp.display})</a>
       <a class="btn ghost small" href={person.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={14} /> LinkedIn</a>
       <a class="btn ghost small" href={person.cv} download><Icon name="download" size={14} /> Resume</a>
     </div>
