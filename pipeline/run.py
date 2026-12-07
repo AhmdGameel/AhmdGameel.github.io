@@ -380,7 +380,7 @@ def load_parquet(tables: dict[str, list[dict]], tower_rows: list[dict], tower_so
     con = duckdb.connect()
     p = tables["person"][0]
     sql_tables = {
-        "person": [{k: p[k] for k in ("name", "title", "location", "email", "github", "linkedin", "youtube", "x")}],
+        "person": [{k: p[k] for k in ("name", "title", "location", "email", "github", "linkedin")}],
         "experience": [{k: v for k, v in r.items()} for r in tables["experience"]],
         "projects": [
             {k: r[k] for k in ("id", "name", "kind", "featured", "summary", "stack", "repo_url", "created", "last_push")}

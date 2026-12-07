@@ -9,14 +9,11 @@
    "email": "ahmed0gameel@gmail.com",
    "github": "https://github.com/AhmdGameel",
    "linkedin": "https://www.linkedin.com/in/AhmdGameel",
-   "youtube": "https://www.youtube.com/@AhmdGameel",
-   "x": "https://x.com/AhmdGameel",
    "whatsapp": "ahmdgameel",
-   "photo": "/ahmed.jpg",
    "cv": "/Ahmed_Gameel.pdf",
    "intro": "Data Engineer working with Python, SQL, PySpark, AWS Glue and Delta Lake.\n",
    "about": [
-    "Data Engineer based in Cairo. I build batch and streaming pipelines with Python, SQL, PySpark, AWS Glue and Delta Lake, focusing on performance, data quality and clean architecture.\n"
+    "Data Engineer based in Cairo. I build batch and streaming pipelines with Python, SQL, PySpark, AWS Glue, Delta Lake, Databricks and Microsoft Fabric, focusing on performance, data quality and clean architecture.\n"
    ],
    "community": "Microsoft Student Ambassador (Microsoft Fabric Rotation)"
   }

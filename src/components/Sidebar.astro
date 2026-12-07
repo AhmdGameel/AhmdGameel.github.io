@@ -15,8 +15,6 @@ const nav = [
 const socials = [
   { name: 'linkedin', label: 'LinkedIn', href: person.linkedin },
   { name: 'github', label: 'GitHub', href: person.github },
-  { name: 'youtube', label: 'YouTube', href: person.youtube },
-  { name: 'x', label: 'X', href: person.x },
 ] as const;
 ---
 
@@ -25,7 +23,6 @@ const socials = [
 <header class="side" id="top">
   <div class="inner">
     <div class="id">
-      <img class="photo" src={person.photo} width="104" height="104" alt={`Photo of ${person.name}`} decoding="async" fetchpriority="high" />
       <h1>{person.name}</h1>
       <p class="role">{person.title}</p>
       <p class="pitch">{person.intro}</p>
@@ -59,7 +56,6 @@ const socials = [
 </header>
 
 <div class="mbar no-print" id="mbar" aria-hidden="true">
-  <img class="mphoto" src={person.photo} width="34" height="34" alt="" loading="lazy" decoding="async" />
   <span class="mname">{person.name}<small>{person.title}</small></span>
   <a class="btn small" href={`mailto:${person.email}`} tabindex="-1">Email</a>
   <a class="btn small ghost icon" href={whatsapp.url()} target="_blank" rel="noopener" tabindex="-1" aria-label="WhatsApp" title="WhatsApp"><Icon name="whatsapp" size={16} /></a>
